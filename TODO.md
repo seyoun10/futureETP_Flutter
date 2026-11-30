@@ -6,6 +6,7 @@
 
 ## 원본 변경 반영
 마지막 대조: futureETP `3b77319`(2026-11-30). 적힌 항목 밖에 빠진 것이 있는지는 `git -C ../futureETP_ReactNative log --oneline 3b77319..HEAD -- apps/mobile packages/shared`로 그 뒤 커밋만 Flutter 커밋과 맞춰 본다. 다 보면 이 줄의 커밋을 그 HEAD로 바꾼다
+- [ ] Android 하단 FooterLine이 제스처 핸들·3버튼과 겹침(RN 이슈 #4): `lib/core/widgets/footer_line.dart`가 `max(bottom - _lineBlock, 0)`으로 iOS처럼 여백에 겹쳐 둔다. Android에서는 `bottom`(여백 바로 위)으로 두고 iOS는 그대로. 근거·화면 규칙은 RN `docs/wireframes/screens.md` 공통 규칙
 
 ## 4. 화면 수직 슬라이스 (RN 순서)
 - [ ] 기기 확인: 화면 구현을 먼저 마치고 나중에 한꺼번에 한다. Android는 `docs/ops.md`의 "Android 실기기 확인 체크리스트"대로 한다
