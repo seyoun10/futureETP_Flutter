@@ -5,7 +5,7 @@
 원본 변경 따라가기: `../futureETP_ReactNative`에서 API·shared 스키마·화면 동작이 바뀌면 그쪽에서 이 파일의 "원본 변경 반영"에 항목을 적는다
 
 ## 원본 변경 반영
-마지막 대조: futureETP `0459c34`(2026-11-25). 적힌 항목 밖에 빠진 것이 있는지는 `git -C ../futureETP_ReactNative log --oneline 0459c34..HEAD -- apps/mobile packages/shared`로 그 뒤 커밋만 Flutter 커밋과 맞춰 본다. 다 보면 이 줄의 커밋을 그 HEAD로 바꾼다
+마지막 대조: futureETP `3b77319`(2026-11-30). 적힌 항목 밖에 빠진 것이 있는지는 `git -C ../futureETP_ReactNative log --oneline 3b77319..HEAD -- apps/mobile packages/shared`로 그 뒤 커밋만 Flutter 커밋과 맞춰 본다. 다 보면 이 줄의 커밋을 그 HEAD로 바꾼다
 
 ## 4. 화면 수직 슬라이스 (RN 순서)
 - [ ] 기기 확인: 화면 구현을 먼저 마치고 나중에 한꺼번에 한다. Android는 `docs/ops.md`의 "Android 실기기 확인 체크리스트"대로 한다
