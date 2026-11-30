@@ -221,8 +221,8 @@ class FirebasePushService implements PushService {
   }
 
   // firebase_messaging 17은 FID 등록(register·onRegistered)을 권하지만 서버는 FCM 등록 토큰을
-  // `token`으로 보낸다(fcmSender.ts, RN getDevicePushTokenAsync와 같은 값). 서버가 바뀌기 전까지
-  // 등록 토큰 API를 쓴다(FL-032).
+  // `token`으로 보낸다(fcmSender.ts, RN getDevicePushTokenAsync와 같은 값). 원본 D-146이 토큰
+  // 유지로 정했으므로 원본이 FID로 옮기기 전까지 등록 토큰 API를 쓴다(FL-032).
   @override
   // 서버가 FID가 아닌 FCM 등록 토큰을 받는다(위 주석)
   // ignore: deprecated_member_use
