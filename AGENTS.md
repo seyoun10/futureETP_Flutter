@@ -31,7 +31,7 @@ Flutter로 만드는 futureETP 앱(Android·iOS). 기능·화면·동작은 RN �
 
 결정이 바뀌면 해당 문서도 함께 갱신한다.
 
-- `TODO.md`: 단계별 남은 항목. 끝난 블록은 `docs/history.md`(필요해지면 만든다)로 옮긴다
+- `TODO.md`: 단계별 남은 항목. 끝난 블록은 `docs/history.md`로 옮긴다
 - `docs/tech-stack.md`: 스택 후보와 확정 결과(버전·출처 날짜)
 - `docs/architecture.md`: 디렉터리 구조, 레이어, RN 구조 대응, D-번호 적용표
 - `docs/decisions.md`: 이 저장소 결정 FL-xxx. D-xxx(공통)와 번호가 겹치지 않는다
@@ -49,14 +49,10 @@ Flutter로 만드는 futureETP 앱(Android·iOS). 기능·화면·동작은 RN �
 
 상세는 `docs/architecture.md`, 스택은 `docs/tech-stack.md`.
 
-- 언어: Dart 3.14. Material 위젯은 `package:material_ui/material_ui.dart`로 import한다(`package:flutter/material.dart` 아님, FL-013)
+- 언어: Dart(버전은 `pubspec.yaml`의 `environment.sdk`). Material 위젯은 `package:material_ui/material_ui.dart`로 import한다(`package:flutter/material.dart` 아님, FL-013)
 - 레이어: Widget(화면) → Riverpod Notifier → repository(조회·캐시) → API client. 화면에서 HTTP를 직접 부르지 않는다 (D-041 대응)
 - 앱은 계산하지 않는다. 서버 값을 표시만 한다(포맷·반올림 표시는 예외)
-- API
-  - 기본 경로 `<서버>/v1`. `/v1/health` 밖 모든 요청에 `Authorization: Bearer <접근 키>`와 `X-Device-Id: <installation ID>` (D-036, D-120)
-  - 응답은 항상 `{ success: true, data } | { success: false, error: { code, message } }`. 봉투와 `data`를 모델로 디코딩하고 실패는 `SCHEMA_MISMATCH` (D-042)
-  - 모든 실패는 `AppError`(서버 코드 `UNAUTHORIZED`·`RATE_LIMITED`·`VALIDATION_FAILED`·`NOT_FOUND`·`INTERNAL` + 앱 코드 `NETWORK`·`TIMEOUT`·`SCHEMA_MISMATCH`). 타임아웃 15초, 재시도는 `NETWORK`·`TIMEOUT`·`INTERNAL`만 최대 2회, 변경 요청은 자동 재시도 없음 (D-072)
-  - `UNAUTHORIZED`면 어느 화면에서든 B-b로 보내고 거절 줄을 보인다 (D-079)
+- API: 요청 헤더·응답 봉투·`AppError` 코드·타임아웃·재시도·`UNAUTHORIZED` 처리(B-b)는 위 "공통 문서"의 RN API 규약 절을 그대로 따른다. 값은 원본에만 두고 여기 옮겨 적지 않는다 (D-036, D-042, D-072, D-079, D-120)
   - 응답 모델은 `../futureETP_ReactNative/packages/shared/contract/schemas/*.json`과 필드·nullable·enum 값을 맞춘다. 모델 생성 도구를 쓰면 이 파일을 입력으로 한다 (D-142)
 - 접근 키·installation ID는 `flutter_secure_storage`(iOS Keychain·Android Keystore)에만 둔다. 앱 번들·저장소에 넣지 않는다. 예외는 dev 변형의 `DEV_API_TOKEN`뿐 (D-043, D-044)
 - dev 서버 주소·`DEV_API_TOKEN`은 `env/dev.json`(커밋 안 함, `env/dev.example.json`만 커밋)을 `--dart-define-from-file`로 넣는다
